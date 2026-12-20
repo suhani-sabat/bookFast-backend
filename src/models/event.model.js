@@ -1,0 +1,41 @@
+import mongoose, {Schema} from "mongoose";
+
+const eventSchema = new Schema(
+    {
+        title: {
+            type: String,
+            required: true,
+            index: true
+        },
+        description: {
+            type: String,
+            required: true,
+        },
+        date: {
+            type: Date,
+            required: true
+        },
+        time: {
+            type: String,
+            required: true
+        },
+        venue: {
+            type: String,
+            required: true
+        },
+        ticketPrice: {
+            type: Number,
+            required: true,
+            index: true
+        },
+        totalSeats: {
+            type: Number,
+            required: true
+        }
+    }, 
+    {
+    timestamps: true
+    }
+)
+
+export const Event = mongoose.model("Event", eventSchema)
