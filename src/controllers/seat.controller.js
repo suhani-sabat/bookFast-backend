@@ -5,7 +5,7 @@ import { Seat } from "../models/seat.model.js";
 
 const bookSeat = asyncHandler(async (req, res) => {
   // 1. Unpack userId and seatId
-  const { userId } = req.body;
+  const userId = req.user._id;
   const { seatId } = req.params;
   
   //Atomically confirm booking only for the unexpired lock owner
@@ -36,7 +36,7 @@ const bookSeat = asyncHandler(async (req, res) => {
 });
 
 const lockSeat = asyncHandler(async (req, res) => {
-  const { userId } = req.body;
+  const userId = req.user._id;
   const { seatId } = req.params;
 
   const lockDuration = 5 * 60 * 1000; // 5 minutes in milliseconds

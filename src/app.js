@@ -11,9 +11,11 @@ app.use(express.static("public"))
 //import routes
 import eventRouter from './routes/event.route.js';
 import seatRouter from './routes/seat.route.js';
+import userRouter from "./routes/user.route.js";
 
 app.use("/api/v1/events", eventRouter);
 app.use("/api/v1/seats", seatRouter)
+app.use("/api/v1/users", userRouter);
 app.use(errorHandler);
 
 export { app };
