@@ -30,3 +30,15 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
   }
 });
 
+export const verifyRole = (...allowedRoles) => {
+  return (req, res, next) => {
+    console.log("USER ROLE:", req.user?.role, "ALLOWED:", allowedRoles);
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      throw new ApiError(
+        403,
+        "Forbidden: You do not have permission to perform this action"
+      );
+    }
+    next();
+  };
+};

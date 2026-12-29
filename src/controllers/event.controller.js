@@ -84,7 +84,20 @@ const getEventSeats = asyncHandler(async (req, res) => {
     );
 })
 
+const deleteEvent = asyncHandler(async (req, res) => {
+  const { eventId } = req.params;
+
+  const event = await Event.findByIdAndDelete(eventId);
+  if (!event) {
+    throw new ApiError(404, "Event not found");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, {}, "Event deleted successfully!"));
+});
 
 
 
-export { createEvent, getAllEvents, getEventSeats };
+
+export { createEvent, getAllEvents, getEventSeats, deleteEvent };
