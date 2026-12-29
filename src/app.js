@@ -1,7 +1,9 @@
 import express from 'express';
+import cookieParser from 'cookie-parser';
 import { errorHandler } from './middlewares/error.middleware.js';
 
 const app = express();
+app.use(cookieParser());
 
 //converts raw data into readable js object
 app.use(express.json({limit: "16kb"}))

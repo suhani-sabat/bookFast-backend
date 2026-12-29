@@ -5,8 +5,8 @@ import { User } from "../models/user.model.js";
 
 export const verifyJWT = asyncHandler(async (req, res, next) => {
   try {
-    // 1. Grab the token from the Authorization header ("Bearer <token>")
-    const token = req.header("Authorization")?.replace("Bearer ", "");
+    // 1. Grab the token from cookies or Authorization header
+    const token = req.cookies?.accessToken || req.header("Authorization")?.replace("Bearer ", "");
 
     if (!token) {
       throw new ApiError(401, "Unauthorized request: No token provided");
@@ -16,7 +16,7 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
     const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
 
     // 3. Find the user in MongoDB (excluding the password)
-    const user = await User.findById(decodedToken?._id).select("-password");
+    const user = await User.findById(decodedToken?._id).select("-password -refreshToken");
 
     if (!user) {
       throw new ApiError(401, "Invalid access token");
